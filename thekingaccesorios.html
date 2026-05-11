@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE KING ACCESORIOS</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dark: #8a6a1f;
+    --black: #050505;
+    --dark: #0d0d0d;
+    --dark2: #141414;
+    --dark3: #1c1c1c;
+    --gray: #888;
+    --light: #f5f0e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--light);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+    opacity: 0.6;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+    background: rgba(5,5,5,0.85);
+    backdrop-filter: blur(20px);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .lion-icon {
+    width: 42px;
+    height: 42px;
+    filter: brightness(0) invert(1);
+    opacity: 0.95;
+  }
+
+  .logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(245,240,232,0.6);
+    text-decoration: none;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 10px 22px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 48px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+  }
+
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 300;
+    line-height: 0.95;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.9;
+    max-width: 380px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 14px 32px;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-family: 'Montserrat', sans-serif;
+    cursor: none;
+    transition: all 0.3s;
+    font-weight: 600;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+
+  .btn-secondary {
+    color: rgba(245,240,232,0.6);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: none;
+    border: none;
+    cursor: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.3s;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .btn-secondary:hover { color: var(--gold); }
+  .btn-secondary::after {
+    content: '→';
+    font-size: 1rem;
+  }
+
+  .hero-watch {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 420px;
+    height: 420px;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.5s forwards;
+  }
+
+  /* Watch SVG illustration */
+  .watch-display {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  /* Animated rotating ring */
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes rotateReverse {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+  }
+
+  .ring-outer {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 50%;
+    animation: rotate 20s linear infinite;
+  }
+  .ring-outer::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: 50%;
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+
+  .ring-mid {
+    position: absolute;
+    inset: 30px;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 50%;
+    animation: rotateReverse 15s linear infinite;
+  }
+
+  .watch-face {
+    position: absolute;
+    inset: 60px;
+    background: radial-gradient(circle at 35% 35%, #1a1a1a, #050505);
+    border-radius: 50%;
+    border: 2px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 60px rgba(201,168,76,0.1), inset 0 0 40px rgba(0,0,0,0.8);
+  }
+
+  .watch-face-inner {
+    text-align: center;
+  }
+  .watch-brand-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+  .watch-model-text {
+    font-size: 0.45rem;
+    letter-spacing: 0.3em;
+    color: rgba(201,168,76,0.5);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* Clock hands */
+  .clock-hands {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    transform: translateX(-50%);
+    border-radius: 4px;
+  }
+  .hand-hour {
+    width: 2px;
+    height: 28%;
+    background: var(--gold);
+  }
+  .hand-minute {
+    width: 1.5px;
+    height: 38%;
+    background: rgba(245,240,232,0.8);
+  }
+  .hand-second {
+    width: 1px;
+    height: 42%;
+    background: #e74c3c;
+  }
+
+  /* CATALOG SECTION */
+  .catalog {
+    padding: 100px 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 56px;
+  }
+
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* BRAND FILTER */
+  .brand-filter {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+
+  .brand-btn {
+    padding: 10px 22px;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: transparent;
+    color: rgba(245,240,232,0.5);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+    font-family: 'Montserrat', sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+  .brand-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+    z-index: -1;
+  }
+  .brand-btn:hover { color: var(--black); border-color: var(--gold); }
+  .brand-btn:hover::before { transform: scaleX(1); }
+  .brand-btn.active {
+    background: var(--gold);
+    color: var(--black);
+    border-color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* SORT BAR */
+  .sort-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 36px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .results-count {
+    font-size: 0.62rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+  }
+  .results-count span { color: var(--gold); }
+
+  .sort-select {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--light);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    padding: 8px 16px;
+    font-family: 'Montserrat', sans-serif;
+    cursor: none;
+    outline: none;
+  }
+
+  /* GRID */
+  .watches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .watch-card {
+    background: var(--dark2);
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    transition: all 0.4s;
+    border: 1px solid transparent;
+  }
+  .watch-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    z-index: 2;
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 30px rgba(201,168,76,0.08);
+  }
+
+  .card-image {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--dark3);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Watch illustrations in cards */
+  .watch-svg {
+    width: 160px;
+    height: 200px;
+    position: relative;
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    font-weight: 700;
+  }
+
+  .card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5,5,5,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .watch-card:hover .card-overlay { opacity: 1; }
+
+  .overlay-btn {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background: transparent;
+    padding: 12px 28px;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: none;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.3s;
+    transform: translateY(10px);
+    transition: all 0.3s;
+  }
+  .watch-card:hover .overlay-btn {
+    transform: translateY(0);
+  }
+  .overlay-btn:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  .card-info {
+    padding: 22px 24px;
+    border-top: 1px solid rgba(201,168,76,0.08);
+  }
+
+  .card-brand {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 4px;
+    color: var(--light);
+  }
+
+  .card-ref {
+    font-size: 0.55rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .card-price small {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    color: var(--gray);
+    display: block;
+    font-weight: 400;
+  }
+
+  .card-wishlist {
+    width: 34px; height: 34px;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: none;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.3);
+  }
+  .card-wishlist:hover, .card-wishlist.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.2);
+    max-width: 800px;
+    width: 90%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-height: 90vh;
+    overflow: hidden;
+    transform: scale(0.95);
+    transition: transform 0.3s;
+  }
+  .modal-overlay.open .modal { transform: scale(1); }
+
+  .modal-image {
+    background: var(--dark3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--gray);
+    font-size: 1.2rem;
+    cursor: none;
+    transition: color 0.3s;
+  }
+  .modal-close:hover { color: var(--gold); }
+
+  .modal-content {
+    padding: 40px;
+    overflow-y: auto;
+  }
+
+  .modal-brand {
+    font-size: 0.55rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .modal-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 6px;
+  }
+  .modal-ref {
+    font-size: 0.6rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+  }
+  .modal-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .modal-price small {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.55rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+  }
+  .modal-divider {
+    height: 1px;
+    background: rgba(201,168,76,0.15);
+    margin: 24px 0;
+  }
+  .modal-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .spec-item label {
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    color: var(--gray);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .spec-item span {
+    font-size: 0.75rem;
+    color: var(--light);
+    font-weight: 300;
+  }
+  .modal-cta {
+    display: flex;
+    gap: 12px;
+    flex-direction: column;
+  }
+  .btn-whatsapp {
+    background: #25d366;
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-family: 'Montserrat', sans-serif;
+    cursor: none;
+    transition: background 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 600;
+  }
+  .btn-whatsapp:hover { background: #128c7e; }
+  .btn-instagram {
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    padding: 12px;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-family: 'Montserrat', sans-serif;
+    cursor: none;
+    transition: all 0.3s;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+  }
+  .btn-instagram:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 60px 48px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    font-weight: 300;
+  }
+  .footer-copy {
+    font-size: 0.55rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+  }
+  .footer-social {
+    display: flex;
+    gap: 16px;
+  }
+  .footer-social a {
+    color: var(--gray);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-social a:hover { color: var(--gold); }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Card fade in on filter */
+  .watch-card {
+    animation: fadeIn 0.4s ease forwards;
+  }
+  .watch-card.hidden {
+    display: none;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links, .nav-cta { display: none; }
+    .hero { padding: 100px 20px 60px; min-height: auto; }
+    .hero-watch { display: none; }
+    .catalog { padding: 60px 20px; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .modal { grid-template-columns: 1fr; }
+    .modal-image { height: 200px; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg class="lion-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Lion crown symbol -->
+      <path d="M50 8 L58 22 L72 16 L68 30 L82 28 L74 40 L84 48 L70 50 L72 64 L58 58 L50 70 L42 58 L28 64 L30 50 L16 48 L26 40 L18 28 L32 30 L28 16 L42 22 Z" fill="white" opacity="0.9"/>
+      <circle cx="50" cy="42" r="14" fill="black"/>
+      <circle cx="44" cy="39" r="3" fill="white"/>
+      <circle cx="56" cy="39" r="3" fill="white"/>
+      <path d="M44 48 Q50 54 56 48" stroke="white" stroke-width="1.5" fill="none"/>
+      <!-- Mane lines -->
+      <path d="M36 32 Q30 42 34 52" stroke="white" stroke-width="1" opacity="0.6"/>
+      <path d="M64 32 Q70 42 66 52" stroke="white" stroke-width="1" opacity="0.6"/>
+    </svg>
+    <span class="logo-text">The King Accesorios</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Colección</a></li>
+    <li><a href="#">Marcas</a></li>
+    <li><a href="#">Sobre nosotros</a></li>
+    <li><a href="#">Contacto</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Consultar</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Colección 2025</p>
+    <h1 class="hero-title">
+      El tiempo<br>
+      es un <em>arte</em>
+    </h1>
+    <p class="hero-sub">
+      Relojes de las marcas más exclusivas del mundo. Cada pieza, una declaración de carácter. Envíos a todo el país.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.querySelector('.catalog').scrollIntoView({behavior:'smooth'})">Ver colección</button>
+      <button class="btn-secondary">Contactar</button>
+    </div>
+  </div>
+
+  <!-- Animated watch in hero -->
+  <div class="hero-watch">
+    <div class="watch-display">
+      <div class="ring-outer"></div>
+      <div class="ring-mid"></div>
+      <div class="watch-face">
+        <div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+          <div class="watch-face-inner">
+            <div class="watch-brand-text">THE KING</div>
+            <div class="watch-model-text">Accesorios · Buenos Aires</div>
+          </div>
+          <div class="clock-hands" id="clock">
+            <div class="hand hand-hour" id="hourHand"></div>
+            <div class="hand hand-minute" id="minuteHand"></div>
+            <div class="hand hand-second" id="secondHand"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="catalog" id="catalog">
+  <div class="section-header">
+    <div>
+      <p class="section-label">Catálogo exclusivo</p>
+      <h2 class="section-title">Nuestra <em>Colección</em></h2>
+    </div>
+  </div>
+
+  <!-- Brand Filter -->
+  <div class="brand-filter" id="brandFilter">
+    <button class="brand-btn active" data-brand="all">Todos</button>
+    <button class="brand-btn" data-brand="AP">Audemars Piguet</button>
+    <button class="brand-btn" data-brand="RM">Richard Mille</button>
+    <button class="brand-btn" data-brand="Rolex">Rolex</button>
+    <button class="brand-btn" data-brand="Patek">Patek Philippe</button>
+    <button class="brand-btn" data-brand="Hublot">Hublot</button>
+    <button class="brand-btn" data-brand="IWC">IWC</button>
+  </div>
+
+  <!-- Sort bar -->
+  <div class="sort-bar">
+    <p class="results-count"><span id="count">12</span> modelos disponibles</p>
+    <select class="sort-select" id="sortSelect">
+      <option value="default">Ordenar por</option>
+      <option value="price-asc">Precio: menor a mayor</option>
+      <option value="price-desc">Precio: mayor a menor</option>
+      <option value="name">Nombre A–Z</option>
+    </select>
+  </div>
+
+  <!-- Grid -->
+  <div class="watches-grid" id="watchesGrid"></div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-image" id="modalImage">
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    </div>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">THE KING</div>
+  <p class="footer-copy">© 2025 The King Accesorios · Buenos Aires, Argentina</p>
+  <div class="footer-social">
+    <a href="#">Instagram</a>
+    <a href="#">WhatsApp</a>
+  </div>
+</footer>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const watches = [
+  {
+    id: 1,
+    brand: 'AP',
+    brandFull: 'Audemars Piguet',
+    name: 'Royal Oak',
+    ref: 'Ref. 15500ST.OO.1220ST.01',
+    price: 12500,
+    badge: 'Más vendido',
+    color: '#1a1a2e',
+    accentColor: '#4a90d9',
+    dialColor: '#2c3e6b',
+    caseColor: '#c0c0c0',
+    movement: 'Automático Cal. 4302',
+    diameter: '41mm',
+    material: 'Acero inoxidable',
+    water: '50m',
+    desc: 'Ícono del lujo deportivo. El Royal Oak redefinió la relojería en 1972 y sigue siendo la pieza más deseada del mundo.'
+  },
+  {
+    id: 2,
+    brand: 'AP',
+    brandFull: 'Audemars Piguet',
+    name: 'Royal Oak Offshore',
+    ref: 'Ref. 26470ST.OO.A027CA.01',
+    price: 18900,
+    badge: null,
+    color: '#1c0a0a',
+    accentColor: '#e74c3c',
+    dialColor: '#2d0a0a',
+    caseColor: '#c0c0c0',
+    movement: 'Automático Cal. 3126',
+    diameter: '42mm',
+    material: 'Acero / cerámica',
+    water: '100m',
+    desc: 'Versión más robusta y deportiva del Royal Oak. Diseño audaz para quienes no pasan desapercibidos.'
+  },
+  {
+    id: 3,
+    brand: 'RM',
+    brandFull: 'Richard Mille',
+    name: 'RM 011',
+    ref: 'Ref. RM011 Felipe Massa',
+    price: 95000,
+    badge: 'Ultra exclusivo',
+    color: '#0a1a0a',
+    accentColor: '#f39c12',
+    dialColor: '#1a2a0a',
+    caseColor: '#8B7355',
+    movement: 'Automático Cal. RMAC2',
+    diameter: '50x40mm',
+    material: 'Titanio / NTPT Carbon',
+    water: '50m',
+    desc: 'Ingeniería extrema. El RM 011 usa materiales aeroespaciales para lograr un reloj de alta complicación ultra liviano.'
+  },
+  {
+    id: 4,
+    brand: 'RM',
+    brandFull: 'Richard Mille',
+    name: 'RM 035',
+    ref: 'Ref. RM035-02 Rafael Nadal',
+    price: 78000,
+    badge: null,
+    color: '#0a0a1a',
+    accentColor: '#9b59b6',
+    dialColor: '#0d0d2a',
+    caseColor: '#707070',
+    movement: 'Manual Cal. RMUL2',
+    diameter: '49.94x42.7mm',
+    material: 'Magnesio / NTPT',
+    water: '50m',
+    desc: 'El reloj de Rafael Nadal. Diseñado para soportar las fuerzas extremas del tenis profesional.'
+  },
+  {
+    id: 5,
+    brand: 'Rolex',
+    brandFull: 'Rolex',
+    name: 'Submariner Date',
+    ref: 'Ref. 126610LN',
+    price: 14200,
+    badge: 'Clásico eterno',
+    color: '#0a0f0a',
+    accentColor: '#27ae60',
+    dialColor: '#050f05',
+    caseColor: '#c0c0c0',
+    movement: 'Automático Cal. 3235',
+    diameter: '41mm',
+    material: 'Oystersteel',
+    water: '300m',
+    desc: 'El más reconocible del mundo. El Submariner es sinónimo de lujo, precisión y estilo clásico que nunca pasa de moda.'
+  },
+  {
+    id: 6,
+    brand: 'Rolex',
+    brandFull: 'Rolex',
+    name: 'Daytona',
+    ref: 'Ref. 116500LN',
+    price: 28000,
+    badge: null,
+    color: '#0f0f0f',
+    accentColor: '#ecf0f1',
+    dialColor: '#111',
+    caseColor: '#c0c0c0',
+    movement: 'Automático Cal. 4130',
+    diameter: '40mm',
+    material: 'Oystersteel',
+    water: '100m',
+    desc: 'Cronógrafo legendario. El Daytona es el más buscado y difícil de conseguir de toda la producción Rolex.'
+  },
+  {
+    id: 7,
+    brand: 'Patek',
+    brandFull: 'Patek Philippe',
+    name: 'Nautilus',
+    ref: 'Ref. 5711/1A-010',
+    price: 85000,
+    badge: 'Lista de espera',
+    color: '#0a0f15',
+    accentColor: '#3498db',
+    dialColor: '#0d1929',
+    caseColor: '#c0c0c0',
+    movement: 'Automático Cal. 26-330 S C',
+    diameter: '40mm',
+    material: 'Acero inoxidable',
+    water: '120m',
+    desc: 'La pieza más codiciada de Patek. El Nautilus tiene lista de espera de años en todo el mundo. Inversión garantizada.'
+  },
+  {
+    id: 8,
+    brand: 'Patek',
+    brandFull: 'Patek Philippe',
+    name: 'Aquanaut',
+    ref: 'Ref. 5168G-010',
+    price: 52000,
+    badge: null,
+    color: '#0a150a',
+    accentColor: '#2ecc71',
+    dialColor: '#0d290d',
+    caseColor: '#e0e0e0',
+    movement: 'Automático Cal. 324 S C',
+    diameter: '42.2mm',
+    material: 'Oro blanco 18k',
+    water: '120m',
+    desc: 'El espíritu joven de Patek Philippe. Diseño deportivo con la misma manufactura suiza de altísima complicación.'
+  },
+  {
+    id: 9,
+    brand: 'Hublot',
+    brandFull: 'Hublot',
+    name: 'Big Bang Unico',
+    ref: 'Ref. 441.CI.1170.RX',
+    price: 22000,
+    badge: null,
+    color: '#0f0a0a',
+    accentColor: '#e67e22',
+    dialColor: '#1a0a00',
+    caseColor: '#222',
+    movement: 'Manual HUB1242',
+    diameter: '44mm',
+    material: 'Cerámica negra',
+    water: '100m',
+    desc: 'Fusión de materiales de última generación. El Big Bang es el reloj que definió el lujo deportivo del siglo XXI.'
+  },
+  {
+    id: 10,
+    brand: 'Hublot',
+    brandFull: 'Hublot',
+    name: 'Classic Fusion',
+    ref: 'Ref. 542.NX.1170.RX',
+    price: 11500,
+    badge: null,
+    color: '#0a0a0a',
+    accentColor: '#bdc3c7',
+    dialColor: '#111',
+    caseColor: '#555',
+    movement: 'Automático HUB1112',
+    diameter: '42mm',
+    material: 'Titanio',
+    water: '50m',
+    desc: 'Elegancia contemporánea en titanio. El Classic Fusion de Hublot combina diseño limpio con ingeniería superior.'
+  },
+  {
+    id: 11,
+    brand: 'IWC',
+    brandFull: 'IWC Schaffhausen',
+    name: 'Pilot Chronograph',
+    ref: 'Ref. IW377709',
+    price: 9800,
+    badge: null,
+    color: '#0a0c0f',
+    accentColor: '#34495e',
+    dialColor: '#111',
+    caseColor: '#c0c0c0',
+    movement: 'Automático Cal. 79320',
+    diameter: '43mm',
+    material: 'Acero inoxidable',
+    water: '60m',
+    desc: 'Inspirado en la aviación militar. El Pilot de IWC combina legibilidad extrema con cronógrafo de alta precisión.'
+  },
+  {
+    id: 12,
+    brand: 'IWC',
+    brandFull: 'IWC Schaffhausen',
+    name: 'Portofino Automatic',
+    ref: 'Ref. IW356501',
+    price: 7200,
+    badge: null,
+    color: '#0f0d08',
+    accentColor: '#c8a45a',
+    dialColor: '#1a1508',
+    caseColor: '#c0c0c0',
+    movement: 'Automático Cal. 35111',
+    diameter: '40mm',
+    material: 'Acero inoxidable',
+    water: '30m',
+    desc: 'Elegancia italiana de Schaffhausen. El Portofino es el reloj de dress watch perfecto para quien aprecia la discreción.'
+  }
+];
+
+// ─── RENDER WATCH SVG ────────────────────────────────────────────────────────
+function renderWatchSVG(w, size = 160) {
+  return `
+  <svg width="${size}" height="${size * 1.25}" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- Strap top -->
+    <rect x="60" y="0" width="40" height="40" rx="6" fill="${w.caseColor}" opacity="0.7"/>
+    <line x1="66" y1="10" x2="94" y2="10" stroke="rgba(0,0,0,0.3)" stroke-width="1"/>
+    <line x1="66" y1="16" x2="94" y2="16" stroke="rgba(0,0,0,0.3)" stroke-width="1"/>
+    <line x1="66" y1="22" x2="94" y2="22" stroke="rgba(0,0,0,0.3)" stroke-width="1"/>
+    <!-- Case -->
+    <rect x="28" y="36" width="104" height="128" rx="20" fill="${w.caseColor}"/>
+    <!-- Bezel -->
+    <rect x="34" y="42" width="92" height="116" rx="16" fill="${w.caseColor}" opacity="0.8"/>
+    <!-- Crown -->
+    <rect x="154" y="88" width="10" height="24" rx="4" fill="${w.caseColor}"/>
+    <!-- Dial -->
+    <rect x="40" y="48" width="80" height="104" rx="12" fill="${w.dialColor}"/>
+    <!-- Dial indices -->
+    ${[0,1,2,3,4,5,6,7,8,9,10,11].map(i => {
+      const angle = (i * 30 - 90) * Math.PI / 180;
+      const r = 33;
+      const cx = 80 + r * Math.cos(angle);
+      const cy = 100 + r * Math.sin(angle);
+      return i % 3 === 0
+        ? `<rect x="${cx-2}" y="${cy-4}" width="4" height="8" rx="1" fill="${w.accentColor}" opacity="0.9" transform="rotate(${i*30}, ${cx}, ${cy})"/>`
+        : `<circle cx="${cx}" cy="${cy}" r="1.5" fill="${w.accentColor}" opacity="0.5"/>`;
+    }).join('')}
+    <!-- Brand text on dial -->
+    <text x="80" y="82" text-anchor="middle" font-family="Georgia, serif" font-size="7" fill="${w.accentColor}" opacity="0.9" letter-spacing="1">${w.brandFull.toUpperCase().substring(0,12)}</text>
+    <text x="80" y="91" text-anchor="middle" font-family="Georgia, serif" font-size="4.5" fill="rgba(255,255,255,0.4)" letter-spacing="0.5">AUTOMATIC</text>
+    <!-- Hands -->
+    <line x1="80" y1="100" x2="${80 + 20 * Math.cos(-60 * Math.PI/180)}" y2="${100 + 20 * Math.sin(-60 * Math.PI/180)}" stroke="${w.accentColor}" stroke-width="3" stroke-linecap="round"/>
+    <line x1="80" y1="100" x2="${80 + 28 * Math.cos(-120 * Math.PI/180)}" y2="${100 + 28 * Math.sin(-120 * Math.PI/180)}" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"/>
+    <line x1="80" y1="100" x2="${80 + 32 * Math.cos(-30 * Math.PI/180)}" y2="${100 + 32 * Math.sin(-30 * Math.PI/180)}" stroke="#e74c3c" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="80" cy="100" r="3" fill="${w.accentColor}"/>
+    <!-- Strap bottom -->
+    <rect x="60" y="160" width="40" height="40" rx="6" fill="${w.caseColor}" opacity="0.7"/>
+    <line x1="66" y1="170" x2="94" y2="170" stroke="rgba(0,0,0,0.3)" stroke-width="1"/>
+    <line x1="66" y1="176" x2="94" y2="176" stroke="rgba(0,0,0,0.3)" stroke-width="1"/>
+    <line x1="66" y1="182" x2="94" y2="182" stroke="rgba(0,0,0,0.3)" stroke-width="1"/>
+  </svg>`;
+}
+
+// ─── RENDER CARDS ────────────────────────────────────────────────────────────
+let currentFilter = 'all';
+let wishlist = new Set();
+
+function formatPrice(p) {
+  return 'USD ' + p.toLocaleString('es-AR');
+}
+
+function renderCards(filter = 'all') {
+  const grid = document.getElementById('watchesGrid');
+  const filtered = filter === 'all' ? watches : watches.filter(w => w.brand === filter);
+  document.getElementById('count').textContent = filtered.length;
+
+  grid.innerHTML = filtered.map(w => `
+    <div class="watch-card" data-brand="${w.brand}" data-id="${w.id}">
+      <div class="card-image" style="background: linear-gradient(135deg, ${w.color}, #0d0d0d);">
+        ${w.badge ? `<div class="card-badge">${w.badge}</div>` : ''}
+        ${renderWatchSVG(w)}
+        <div class="card-overlay">
+          <button class="overlay-btn" onclick="openModal(${w.id})">Ver detalles</button>
+        </div>
+      </div>
+      <div class="card-info">
+        <p class="card-brand">${w.brandFull}</p>
+        <h3 class="card-name">${w.name}</h3>
+        <p class="card-ref">${w.ref}</p>
+        <div class="card-footer">
+          <div class="card-price">
+            ${formatPrice(w.price)}
+            <small>Precio de referencia</small>
+          </div>
+          <button class="card-wishlist ${wishlist.has(w.id) ? 'active' : ''}" onclick="toggleWishlist(${w.id}, this)">♡</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── FILTER ──────────────────────────────────────────────────────────────────
+document.getElementById('brandFilter').addEventListener('click', e => {
+  const btn = e.target.closest('.brand-btn');
+  if (!btn) return;
+  document.querySelectorAll('.brand-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = btn.dataset.brand;
+  renderCards(currentFilter);
+});
+
+// ─── SORT ────────────────────────────────────────────────────────────────────
+document.getElementById('sortSelect').addEventListener('change', e => {
+  const val = e.target.value;
+  const filtered = currentFilter === 'all' ? [...watches] : watches.filter(w => w.brand === currentFilter);
+  if (val === 'price-asc') filtered.sort((a,b) => a.price - b.price);
+  if (val === 'price-desc') filtered.sort((a,b) => b.price - a.price);
+  if (val === 'name') filtered.sort((a,b) => a.name.localeCompare(b.name));
+  const grid = document.getElementById('watchesGrid');
+  document.getElementById('count').textContent = filtered.length;
+  grid.innerHTML = filtered.map(w => `
+    <div class="watch-card" data-brand="${w.brand}" data-id="${w.id}">
+      <div class="card-image" style="background: linear-gradient(135deg, ${w.color}, #0d0d0d);">
+        ${w.badge ? `<div class="card-badge">${w.badge}</div>` : ''}
+        ${renderWatchSVG(w)}
+        <div class="card-overlay">
+          <button class="overlay-btn" onclick="openModal(${w.id})">Ver detalles</button>
+        </div>
+      </div>
+      <div class="card-info">
+        <p class="card-brand">${w.brandFull}</p>
+        <h3 class="card-name">${w.name}</h3>
+        <p class="card-ref">${w.ref}</p>
+        <div class="card-footer">
+          <div class="card-price">
+            ${formatPrice(w.price)}
+            <small>Precio de referencia</small>
+          </div>
+          <button class="card-wishlist ${wishlist.has(w.id) ? 'active' : ''}" onclick="toggleWishlist(${w.id}, this)">♡</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+});
+
+// ─── WISHLIST ────────────────────────────────────────────────────────────────
+function toggleWishlist(id, btn) {
+  if (wishlist.has(id)) {
+    wishlist.delete(id);
+    btn.classList.remove('active');
+    btn.textContent = '♡';
+  } else {
+    wishlist.add(id);
+    btn.classList.add('active');
+    btn.textContent = '♥';
+  }
+}
+
+// ─── MODAL ───────────────────────────────────────────────────────────────────
+function openModal(id) {
+  const w = watches.find(x => x.id === id);
+  const overlay = document.getElementById('modalOverlay');
+  document.getElementById('modalImage').innerHTML = `
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div style="background: linear-gradient(135deg, ${w.color}, #050505); width:100%; height:100%; display:flex; align-items:center; justify-content:center; min-height:300px;">
+      ${renderWatchSVG(w, 180)}
+    </div>
+  `;
+  document.getElementById('modalContent').innerHTML = `
+    <p class="modal-brand">${w.brandFull}</p>
+    <h2 class="modal-name">${w.name}</h2>
+    <p class="modal-ref">${w.ref}</p>
+    <div class="modal-price">${formatPrice(w.price)} <small>USD · Precio de referencia</small></div>
+    <div class="modal-divider"></div>
+    <div class="modal-specs">
+      <div class="spec-item"><label>Movimiento</label><span>${w.movement}</span></div>
+      <div class="spec-item"><label>Diámetro</label><span>${w.diameter}</span></div>
+      <div class="spec-item"><label>Material</label><span>${w.material}</span></div>
+      <div class="spec-item"><label>Resistencia agua</label><span>${w.water}</span></div>
+    </div>
+    <p style="font-size:0.72rem; color: rgba(245,240,232,0.55); line-height:1.8; margin-bottom:28px;">${w.desc}</p>
+    <div class="modal-cta">
+      <button class="btn-whatsapp" onclick="window.open('https://wa.me/5491100000000?text=Hola! Me interesa el ${encodeURIComponent(w.brandFull + ' ' + w.name)} (${encodeURIComponent(w.ref)}). ¿Tienen disponibilidad?','_blank')">
+        📲 Consultar por WhatsApp
+      </button>
+      <a class="btn-instagram" href="https://www.instagram.com/thekingaccesorioss" target="_blank">
+        Ver en Instagram
+      </a>
+    </div>
+  `;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalBtn();
+}
+function closeModalBtn() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ─── LIVE CLOCK ──────────────────────────────────────────────────────────────
+function updateClock() {
+  const now = new Date();
+  const h = (now.getHours() % 12) * 30 + now.getMinutes() * 0.5;
+  const m = now.getMinutes() * 6;
+  const s = now.getSeconds() * 6;
+  const hh = document.getElementById('hourHand');
+  const mh = document.getElementById('minuteHand');
+  const sh = document.getElementById('secondHand');
+  if (hh) hh.style.transform = `translateX(-50%) rotate(${h}deg)`;
+  if (mh) mh.style.transform = `translateX(-50%) rotate(${m}deg)`;
+  if (sh) sh.style.transform = `translateX(-50%) rotate(${s}deg)`;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// ─── CUSTOM CURSOR ───────────────────────────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 80);
+});
+document.querySelectorAll('button, a, select').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '6px';
+    cursor.style.height = '6px';
+    ring.style.width = '50px';
+    ring.style.height = '50px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '10px';
+    cursor.style.height = '10px';
+    ring.style.width = '36px';
+    ring.style.height = '36px';
+  });
+});
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+renderCards();
+</script>
+</body>
+</html>
